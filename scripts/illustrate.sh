@@ -17,4 +17,4 @@ prompt="$dir の problem.md と solution.md は日本語の短編ミステリー
 - 保存したら、それぞれ \`sips -s format jpeg -s formatOptions 80 -Z 1200 illustN.png --out illustN.jpg\` で縮め、png は消す。
 - problem.md / solution.md の、その場面を描いた段落の直後に、空行で挟んで \`![場面を一言で](illustN.jpg)\` を入れる。本文の文は変えない。
 - 最後に、各画像のファイル名、差し込んだ位置（直前の段落の書き出し）、描いた場面、その場面を選んだ理由を報告する。"
-codex exec -m gpt-6.2-astra --skip-git-repo-check -s workspace-write -C "$dir" ${refs[@]+"${refs[@]}"} "$prompt"
+codex exec -m gpt-6.2-astra --skip-git-repo-check -s workspace-write ${refs[@]+"${refs[@]}"} -C "$dir" "$prompt"
